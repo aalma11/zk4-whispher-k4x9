@@ -1,6 +1,6 @@
 # Runbook: from an OIC integration (IAR) to a process diagram, a Visio file and a TDD
 
-This runbook guides Claude to take an Oracle Integration Cloud (OIC) integration from its **IAR** file to the final result: a **TDD (Word document) and a Visio diagram (.vsdx)**. It works one stage at a time, asks you up to 5 questions, and waits for your **"I approve"** before each next step.
+This runbook guides Claude to take an Oracle Integration Cloud (OIC) integration from its **IAR** file to the final result: **3 output files**, a **TDD (Word document)**, a **Visio flow (.vsdx)** and the **flow preview image (PNG)**. It works one stage at a time, asks you up to 5 questions, and waits for your **"I approve"** before each next step.
 
 ## Share these 3 files together
 
@@ -17,7 +17,16 @@ Nothing else is needed. The tools are public packages (Playwright, python-docx, 
 2. Paste everything under **"THE PROMPT"** as your first message and attach `TDD_Template.docx` and `Sample_Diagram.png`. Attach the IAR now, or when Claude asks for it.
 3. Answer the questions one at a time. After each stage, check the result and reply **I approve** (or tell Claude what to change).
 
-You end up with: the diagram PNG, the `.vsdx`, a PNG preview of the Visio, and the TDD `.docx`.
+## Final output: 3 files
+When the last stage is approved you get exactly these 3 files, named after the integration (`<Integration>` = the integration name from the IAR):
+
+| # | File | What it is |
+|---|---|---|
+| 1 | `<Integration>_TDD.docx` | The TDD (Word document). |
+| 2 | `<Integration>_Process_Flow.vsdx` | The Visio flow: one editable diagram. |
+| 3 | `<Integration>_Process_Flow.png` | The flow preview image: the diagram image you approved in Stage 5. |
+
+(Along the way you also see intermediate files: the pseudo process, and the PNG render of the Visio used as a check in Stage 6.)
 
 ---
 
@@ -35,7 +44,7 @@ You will take one OIC integration from its IAR file to a **process diagram image
 7. Keep messages short. Tell me which stage you are in ("Stage 3 of 7").
 
 ### Stage 1 — Start and upload
-Say in two or three lines what will happen: read the IAR, up to 5 questions, pseudo process, diagram image, Visio, TDD, with my approval between the steps. Then:
+Say in two or three lines what will happen: read the IAR, up to 5 questions, pseudo process, diagram image, Visio, TDD, with my approval between the steps, ending with 3 output files (the TDD `.docx`, the Visio `.vsdx` and the flow preview `.png`). Then:
 - If the IAR is not attached, **ask me to upload it** and wait.
 - Check that `TDD_Template.docx` and `Sample_Diagram.png` are attached. If one is missing, ask me once. If I do not have it, continue and follow the style descriptions in this runbook.
 - Check the tools quietly and install what is missing: Node.js with Playwright (Chromium), Python 3 with `python-docx` and `vsdx` (`python3 -m pip install python-docx vsdx`), LibreOffice (`soffice`) and poppler (`pdftoppm`) for render checks. Save the Appendix scripts in a tools directory. If something cannot be installed, tell me.
@@ -84,7 +93,7 @@ Create a **diagram image of the pseudo process flow** you created.
 - **Ask me to reply "I approve".**
 
 ### Stage 7 — TDD document
-**When I approve the Visio**, create the TDD (Word) **based on my answers and the IAR**. Attach the generated Visio (deliver it next to the document and name it in the document) and include **screenshots of the diagram where they help each section**, so it is easy to understand and visualize. We will improve it from my feedback.
+**When I approve the Visio**, create the TDD (Word) **based on my answers and the IAR**. Attach the generated Visio (deliver it next to the document and name the Visio file and the flow preview image in the document) and include **screenshots of the diagram where they help each section**, so it is easy to understand and visualize. We will improve it from my feedback.
 
 **Format and style.** Use `TDD_Template.docx` as the **guide** (page setup, fonts, heading styles, tables, code blocks, figure captions, version history). It is a reference, not a strict format: choose the sections, their order and their names to fit this integration. Open the template with python-docx, reuse its styles, clear its body and build the new content (see Appendix E). Letter size, **all pages portrait (no landscape pages)**. Do not describe the document as high level.
 
@@ -98,7 +107,12 @@ Create a **diagram image of the pseudo process flow** you created.
 
 **Check before sending.** Render to PDF (`soffice --headless --convert-to pdf`), turn the pages into images and look at them: no figure cut off, no heading alone at the bottom of a page, tables readable, every page portrait, figure numbers in order. Fix, then send.
 
-**Deliver** the `.docx` and the `.vsdx` (and the PNGs). In your message list what the document contains, what you could not confirm (the TBC items), and what you did not verify (for example, not opened in Word or Visio).
+**Final output: 3 files.** Name them after the integration, copy them into one output folder and send all three together in your last message:
+1. `<Integration>_TDD.docx`, the TDD;
+2. `<Integration>_Process_Flow.vsdx`, the approved Visio;
+3. `<Integration>_Process_Flow.png`, the flow preview image: the diagram image I approved in Stage 5 (full diagram, not the crops).
+
+Do not send other files in this last message (the figure crops stay inside the TDD). In your message list what the document contains, what you could not confirm (the TBC items), and what you did not verify (for example, not opened in Word or Visio).
 
 ---
 
